@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДВИЖЕНИЕ — Центр физкультуры Большого университета Томска</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lime: #CAFF00;
+    --dark: #0e0f0c;
+    --dark2: #181a15;
+    --dark3: #222420;
+    --text: #f0f0ec;
+    --muted: #9a9c94;
+    --border: rgba(202,255,0,0.15);
+    --radius: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(14,15,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--lime);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--lime); }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--dark) !important;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 30%, rgba(202,255,0,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 70%, rgba(202,255,0,0.04) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(202,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(202,255,0,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s ease forwards;
+  }
+
+  .hero-title .accent { color: var(--lime); }
+
+  .hero-sub {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s ease forwards;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s ease forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+  }
+
+  .hero-stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--lime);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.25rem;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: var(--dark);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(202,255,0,0.25);
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--lime);
+    color: var(--dark);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0 3rem;
+  }
+
+  .ticker-dot {
+    color: rgba(14,15,12,0.35);
+    padding: 0 0.5rem;
+  }
+
+  /* ABOUT */
+  .section {
+    padding: 7rem 3rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 60px;
+    background: var(--lime);
+    opacity: 0.4;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .about-title .accent { color: var(--lime); }
+
+  .about-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .about-text + .about-text { margin-top: 1rem; }
+
+  .about-visual {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(202,255,0,0.12);
+  }
+
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(202,255,0,0.06);
+  }
+
+  .about-big-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--lime);
+    line-height: 1;
+  }
+
+  .about-big-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-list {
+    list-style: none;
+  }
+
+  .about-list li {
+    font-size: 0.85rem;
+    color: var(--text);
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .about-list li::before {
+    content: '→';
+    color: var(--lime);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* DIRECTIONS */
+  .directions {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .directions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .directions-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    max-width: 400px;
+  }
+
+  .directions-desc {
+    max-width: 320px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card {
+    background: var(--dark3);
+    padding: 2rem;
+    position: relative;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .card:hover { background: #2a2c28; }
+
+  .card-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--lime);
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-text {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    background: rgba(202,255,0,0.1);
+    color: var(--lime);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid rgba(202,255,0,0.2);
+  }
+
+  /* WHY */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .why-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .why-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--lime);
+    line-height: 1;
+  }
+
+  .why-label {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .why-desc {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-top: 0.5rem;
+  }
+
+  /* CHANNELS */
+  .channels-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .channel-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  .channel-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 7rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(202,255,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .cta-title .accent { color: var(--lime); }
+
+  .cta-sub {
+    color: var(--muted);
+    max-width: 420px;
+    margin: 1.5rem auto 3rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: var(--lime);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--lime); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 3rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">ДВИЖЕНИЕ</a>
+  <ul class="nav-links">
+    <li><a href="#about">О центре</a></li>
+    <li><a href="#directions">Направления</a></li>
+    <li><a href="#why">Почему важно</a></li>
+    <li><a href="#join" class="nav-cta">Вступить</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-label">
+    Центр физической культуры и спорта &nbsp;·&nbsp; Большой университет Томска
+  </div>
+
+  <h1 class="hero-title">
+    Живи<br>
+    на<br>
+    <span class="accent">полную</span>
+  </h1>
+
+  <p class="hero-sub">
+    Единый Центр спорта и здоровья для студентов и сотрудников томских университетов. Бассейн, секции, турклубы, зоны рекреации и здоровое питание — всё в одном пространстве.
+  </p>
+
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">6+</div>
+        <div class="hero-stat-label">Университетов</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">40+</div>
+        <div class="hero-stat-label">Секций и клубов</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50k</div>
+        <div class="hero-stat-label">Студентов</div>
+      </div>
+    </div>
+    <a class="btn-primary" href="#directions">Узнать больше</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Бассейн <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Спортивные секции <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Туристский клуб <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Правильное питание <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Зоны рекреации <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Ментальное здоровье <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Йога и растяжка <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Командный спорт <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Бассейн <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Спортивные секции <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Туристский клуб <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Правильное питание <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Зоны рекреации <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Ментальное здоровье <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Йога и растяжка <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Командный спорт <span class="ticker-dot">·</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section reveal" id="about">
+  <div class="section-label">О проекте</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-title">
+        Единое пространство<br>для <span class="accent">здоровой жизни</span>
+      </h2>
+      <p class="about-text" style="margin-top:1.5rem">
+        В рамках концепции развития Большого университета Томска создаётся объединённый Центр физической культуры и спорта — для всех вузов-участников. Это не просто спортивный зал. Это экосистема здорового образа жизни прямо в кампусе.
+      </p>
+      <p class="about-text">
+        Мы убеждены: академические достижения и физическое здоровье неразделимы. Активный студент учится лучше, мыслит острее и живёт полнее.
+      </p>
+      <a class="btn-primary" href="#join" style="margin-top:2rem">Начать сейчас</a>
+    </div>
+    <div class="about-visual">
+      <div class="about-big-num">ЗОЖ</div>
+      <div class="about-big-label">в твоём кампусе</div>
+      <ul class="about-list">
+        <li>Один центр для всех вузов Томска</li>
+        <li>Доступность 7 дней в неделю</li>
+        <li>Программы для студентов и сотрудников</li>
+        <li>Профессиональные тренеры и методисты</li>
+        <li>Медицинское сопровождение</li>
+        <li>Онлайн-расписание и запись</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DIRECTIONS -->
+<section class="section directions reveal" id="directions">
+  <div class="directions-header">
+    <h2 class="directions-title">Что тебя ждёт в центре</h2>
+    <p class="directions-desc">
+      От плавания до горных походов — выбери то, что зажигает тебя. Или попробуй всё.
+    </p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-num">01</div>
+      <div class="card-icon">🏊</div>
+      <div class="card-title">Бассейн</div>
+      <p class="card-text">25-метровый бассейн с дорожками для всех уровней подготовки. Открытые плавания и секция водного поло.</p>
+      <span class="card-tag">Ежедневно</span>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="card-icon">⚽</div>
+      <div class="card-title">Командные виды</div>
+      <p class="card-text">Футбол, волейбол, баскетбол, хоккей. Университетские лиги и сборные с возможностью участия в соревнованиях.</p>
+      <span class="card-tag">Лиги и кубки</span>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="card-icon">🧘</div>
+      <div class="card-title">Йога и wellness</div>
+      <p class="card-text">Утренняя йога, медитации, стретчинг. Программы против выгорания и стресса в сессию.</p>
+      <span class="card-tag">Антистресс</span>
+    </div>
+    <div class="card">
+      <div class="card-num">04</div>
+      <div class="card-icon">🏔️</div>
+      <div class="card-title">Туристский клуб</div>
+      <p class="card-text">Походы по Горному Алтаю и Хакасии, скалолазание, спелеология. Живая Сибирь у твоих ног.</p>
+      <span class="card-tag">Сибирь ждёт</span>
+    </div>
+    <div class="card">
+      <div class="card-num">05</div>
+      <div class="card-icon">🥗</div>
+      <div class="card-title">Здоровое питание</div>
+      <p class="card-text">ПП-меню в студенческих столовых, нутрициологические консультации и лекции о питании для мозга.</p>
+      <span class="card-tag">Энергия на весь день</span>
+    </div>
+    <div class="card">
+      <div class="card-num">06</div>
+      <div class="card-icon">🌿</div>
+      <div class="card-title">Зоны рекреации</div>
+      <p class="card-text">Зелёные пространства кампуса, маршруты для пробежек, велодорожки и зоны для отдыха на свежем воздухе.</p>
+      <span class="card-tag">Перезарядка</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section reveal" id="why">
+  <div class="section-label">Почему это важно</div>
+  <h2 class="about-title" style="max-width:580px">Наука на стороне здорового образа жизни</h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">23%</div>
+      <div class="why-label">Рост успеваемости</div>
+      <p class="why-desc">Исследования ВОЗ показывают: студенты, занимающиеся спортом 3+ раз в неделю, показывают более высокие академические результаты.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">2×</div>
+      <div class="why-label">Меньше стресса</div>
+      <p class="why-desc">Регулярная физическая активность вдвое снижает уровень тревожности и симптомы академического выгорания.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">40%</div>
+      <div class="why-label">Лучше концентрация</div>
+      <p class="why-desc">30 минут аэробной нагрузки улучшают концентрацию внимания на протяжении следующих 2–4 часов занятий.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">80%</div>
+      <div class="why-label">Хотят, но не начали</div>
+      <p class="why-desc">Большинство студентов хотят вести более активный образ жизни. Главный барьер — отсутствие доступной инфраструктуры рядом.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHANNELS -->
+<section class="section reveal">
+  <div class="section-label">Каналы распространения</div>
+  <h2 class="about-title" style="max-width:500px">Где тебя найдёт <span class="accent">информация</span></h2>
+  <p class="about-text" style="max-width:580px; margin-top:1rem">
+    Лендинг — ядро кампании. Вокруг него строится многоканальное продвижение через те площадки, где студенты проводят время.
+  </p>
+  <div class="channels-row">
+    <div class="channel-pill"><div class="dot"></div>ВКонтакте и Telegram</div>
+    <div class="channel-pill"><div class="dot"></div>QR-коды в корпусах</div>
+    <div class="channel-pill"><div class="dot"></div>Экраны в столовых</div>
+    <div class="channel-pill"><div class="dot"></div>Email-рассылка</div>
+    <div class="channel-pill"><div class="dot"></div>Сайты университетов</div>
+    <div class="channel-pill"><div class="dot"></div>YouTube Shorts / Reels</div>
+    <div class="channel-pill"><div class="dot"></div>Партнёрство со студсоветами</div>
+    <div class="channel-pill"><div class="dot"></div>Плакаты у входов в спорткорпус</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="join">
+  <div class="cta-bg"></div>
+  <h2 class="cta-title">
+    Твоё<br>
+    тело<br>
+    <span class="accent">скажет</span><br>
+    спасибо
+  </h2>
+  <p class="cta-sub">
+    Присоединяйся к Центру физкультуры и спорта Большого университета Томска. Первое занятие — бесплатно.
+  </p>
+  <div class="cta-buttons">
+    <a class="btn-primary" href="#">Записаться на занятие</a>
+    <a class="btn-secondary" href="#">Расписание →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ДВИЖЕНИЕ</div>
+  <div class="footer-text">
+    Центр физической культуры и спорта<br>
+    Большой университет Томска, 2025
+  </div>
+  <div class="footer-links">
+    <a href="#">ВКонтакте</a>
+    <a href="#">Telegram</a>
+    <a href="#">Контакты</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
